@@ -1,4 +1,4 @@
-const { sum, multiply } = require("./math");
+import { sum, multiply } from "./math.js";
 
 function renderResult() {
   const output = document.getElementById("output");
@@ -15,6 +15,4 @@ if (typeof document !== "undefined") {
   document.addEventListener("DOMContentLoaded", renderResult);
 }
 
-module.exports = {
-  renderResult,
-};
+export { renderResult };

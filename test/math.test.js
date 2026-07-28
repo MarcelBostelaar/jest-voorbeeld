@@ -1,4 +1,4 @@
-const { sum, multiply } = require("../src/js/math");
+import { sum, multiply } from "../src/js/math.js";
 
 describe("math utilities", () => {
   test("sum adds two numbers", () => {

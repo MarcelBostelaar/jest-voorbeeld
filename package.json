@@ -4,13 +4,24 @@
   "description": "Base JavaScript frontend project with Jest unit tests",
   "license": "ISC",
   "author": "",
-  "type": "commonjs",
+  "type": "module",
   "main": "src/js/main.js",
   "scripts": {
-    "test": "jest",
-    "test:watch": "jest --watch"
+    "build": "npm run clean && npm run build:js && npm run copy:assets",
+    "build:js": "esbuild src/js/main.js --bundle --format=esm --platform=browser --outfile=dist/js/main.js --sourcemap",
+    "build:js:watch": "esbuild src/js/main.js --bundle --format=esm --platform=browser --outfile=dist/js/main.js --sourcemap --watch",
+    "build:watch": "concurrently \"npm:build:js:watch\" \"npm:watch:assets\"",
+    "clean": "node -e \"import('node:fs/promises').then((fs) => fs.rm('dist', { recursive: true, force: true }))\"",
+    "copy:assets": "node scripts/copy-assets.mjs",
+    "watch:assets": "node scripts/watch-assets.mjs",
+    "lint": "eslint .",
+    "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js",
+    "test:watch": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --watch"
   },
   "devDependencies": {
+    "concurrently": "^9.2.1",
+    "esbuild": "^0.25.9",
+    "eslint": "^9.39.5",
     "jest": "^30.4.2"
   }
 }
